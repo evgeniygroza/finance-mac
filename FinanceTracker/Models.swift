@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 
 // MARK: - Models
 
@@ -8,17 +9,20 @@ struct Account: Identifiable, Codable {
     var balance: Double
 }
 
-enum Category: String, CaseIterable, Codable, Identifiable {
-    case food = "Food"
-    case transport = "Transport"
-    case housing = "Housing"
-    case utilities = "Utilities"
-    case entertainment = "Entertainment"
-    case health = "Health"
-    case personal = "Personal"
-    case other = "Other"
+struct ExpenseTag: Identifiable, Codable, Hashable {
+    var id = UUID()
+    var name: String
 
-    var id: String { self.rawValue }
+    static let defaultTags: [ExpenseTag] = [
+        ExpenseTag(name: "Food"),
+        ExpenseTag(name: "Transport"),
+        ExpenseTag(name: "Housing"),
+        ExpenseTag(name: "Utilities"),
+        ExpenseTag(name: "Entertainment"),
+        ExpenseTag(name: "Health"),
+        ExpenseTag(name: "Personal"),
+        ExpenseTag(name: "Other")
+    ]
 }
 
 struct Transaction: Identifiable, Codable {
@@ -26,7 +30,7 @@ struct Transaction: Identifiable, Codable {
     var accountID: UUID
     var amount: Double
     var date: Date
-    var category: Category
+    var tag: ExpenseTag
     var justification: String // Обоснование траты
     var isExpense: Bool
 }
